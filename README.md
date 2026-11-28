@@ -68,6 +68,21 @@ The validation range is 0-50°C inclusive.
 | 50°C | Accept | Accepted | Pass |
 | 65°C | Reject | Rejected | Pass |
 
+### Overheating Detection
+Overheating detection is essential for notifying when temperatures reach a range that is considered unsafe for our prototype.
+The current simulated operational threshold is 35°C, once exceeded, overheating is detected. Temperature and humidity readings
+continue to be reported.
+This program handles valid but overheating readings by displaying a warning on the Serial Monitor when temperatures reach unsafe ranges.
+The temperatures were manually assigned for testing.
+
+| Test Value | Expected Behavior | Actual Behavior | Telemetry | Status |
+| --- | --- | --- | --- | --- |
+| 25°C | No warning | No warning | Printed | Pass |
+| 35°C | No warning | No warning | Printed | Pass |
+| 36°C | Overheating | Overheating | Printed | Pass |
+| 50°C | Overheating | Overheating | Printed | Pass |
+| 65°C | Validation Error | Validation Error | Skipped | Pass |
+
 ## Development Roadmap
 - Display onboard systems current operational conditions
 - Allow device to receive commands from the computer.

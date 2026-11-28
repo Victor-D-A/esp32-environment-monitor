@@ -31,6 +31,10 @@ void loop() {
     return;
   }
 
+  if (temperature > 35) {
+    Serial.println("Warning: Overheating detected.");
+  }
+
   Serial.print("Temperature: ");
   Serial.print(temperature);
   Serial.println("°C");
